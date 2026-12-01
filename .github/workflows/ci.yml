@@ -30,7 +30,7 @@ jobs:
   pr-title:
     name: PR title (Conventional Commits)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     permissions:
       pull-requests: read
     steps:
@@ -40,7 +40,7 @@ jobs:
 
   frontend:
     name: Frontend (oxlint, oxfmt, tsc, Vitest, build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,7 +105,7 @@ jobs:
 
   rust-portable:
     name: Core crates (linux, mock backend)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -161,7 +161,7 @@ jobs:
 
   licenses:
     name: License + advisory audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -219,7 +219,7 @@ jobs:
 
   release-scripts:
     name: Release scripts (node --test)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -306,7 +306,7 @@ jobs:
     name: CI success
     if: always()
     needs: [pr-title, frontend, rust-lint, rust-test, rust-portable, asio, bench-gate, soak, licenses, installer-scripts, release-scripts, build, install-e2e]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: All required jobs passed
         env:
