@@ -39,7 +39,7 @@ env:
 jobs:
   version:
     name: Version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     outputs:
       version: ${{ steps.check.outputs.version }}
       prerelease: ${{ steps.check.outputs.prerelease }}
@@ -176,7 +176,7 @@ jobs:
   publish:
     name: Publish
     needs: [version, build]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     # Holds the updater signing key: give it required reviewers and limit it to `v*` tags, so a
     # pushed tag alone can't ship an update.
     environment: release
